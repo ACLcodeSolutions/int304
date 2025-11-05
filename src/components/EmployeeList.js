@@ -6,15 +6,17 @@ function EmployeeList({ employees }) {
   return (
     <div className="employee-list">
       <h1>Employee List</h1>
-      <ul>
-        {employees.map((employee) => (
-          <li key={employee.EmployeeId}>
-            <Link to={`/employees/${employee.EmployeeId}`}>
-              {employee.name}
-            </Link>
-          </li>
-        ))}
-      </ul>
+      {employees.length === 0 ? (
+        <p>No employees found. Please add an employee.</p>
+      ) : (
+        <ul>
+          {employees.map((employee, index) => (
+            <li key={index}>
+              <Link to={`/employees/${index}`}>{employee.name}</Link>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }

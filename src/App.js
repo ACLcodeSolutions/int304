@@ -1,42 +1,46 @@
 import React, { useState, useEffect } from "react";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import EmployeeForm from "./components/EmployeeForm";
+import EmployeeList from "./components/EmployeeList";
+import EmployeeDetail from "./components/EmployeeDetail";
 import "./App.css";
 
 function App() {
   const [employees, setEmployees] = useState([]);
 
-  // 🔹 Load existing data when the app starts
   useEffect(() => {
     const saved = JSON.parse(localStorage.getItem("employees")) || [];
     setEmployees(saved);
   }, []);
 
-  // 🔹 Save data whenever employees change
   useEffect(() => {
     localStorage.setItem("employees", JSON.stringify(employees));
   }, [employees]);
 
-  // 🔹 Add a new employee
   const addEmployee = (employee) => {
     const updated = [...employees, employee];
     setEmployees(updated);
   };
 
   return (
-    <div className="App">
-      <h1>Employee Management System</h1>
-      <EmployeeForm onAdd={addEmployee} />
-      <div className="employee-list">
-        <h2>Saved Employees</h2>
-        <ul>
-          {employees.map((emp, index) => (
-            <li key={index}>
-              {emp.name} – {emp.title} ({emp.department})
-            </li>
-          ))}
-        </ul>
+    <Router>
+      <div className="App">
+        <Routes>
+          <Route
+            path="/"
+            element={<EmployeeForm onAdd={addEmployee} />}
+          />
+          <Route
+            path="/employees"
+            element={<EmployeeList employees={employees} />}
+          />
+          <Route
+            path="/employees/:id"
+            element={<EmployeeDetail employees={employees} />}
+          />
+        </Routes>
       </div>
-    </div>
+    </Router>
   );
 }
 
