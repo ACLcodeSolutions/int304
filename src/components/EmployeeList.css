@@ -1,0 +1,33 @@
+.employee-list {
+  max-width: 600px;
+  margin: 2rem auto;
+  padding: 1rem;
+  background: #f9f9fb;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.employee-list h1 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 1rem;
+}
+
+.employee-list ul {
+  list-style: none;
+  padding: 0;
+}
+
+.employee-list li {
+  margin: 0.5rem 0;
+  background: #fff;
+  border: 1px solid #ddd;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+}
+
+.employee-list a {
+  text-decoration: none;
+  color: #0077cc;
+  font-weight: 500;
+}
